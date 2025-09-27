@@ -1,0 +1,210 @@
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: #111;
+  color: #C71585;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  z-index: 100;
+}
+
+.navbar .logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #C71585;
+}
+.navbar .logo span { color: #fff; }
+
+.navbar nav a {
+  margin-left: 20px;
+  color: pink;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.navbar nav a:hover {
+  color: #8B008B;
+}
+
+.navbar .btn {
+  background: #C71585;
+  padding: 8px 15px;
+  border-radius: 8px;
+  color: white;
+}
+
+/* ===== Hero ===== */
+.hero {
+  height: 100vh;
+  background: url("https://cdn.pixabay.com/photo/2024/10/12/17/15/flowers-9115519_1280.jpg") no-repeat center center/cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero .overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  max-width: 600px;
+}
+
+.hero-content h1 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.hero-content button {
+  background: 	#FF69B4;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.hero-content button:hover {
+  background: #FF1493;
+  transform: scale(1.05);
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+/* ===== Cards ===== */
+.cards-section {
+  padding: 40px;
+  background: #FFE4E1;
+  text-align: center;
+}
+
+.cards-section h2 {
+  margin-bottom: 20px;
+  color: #3d0127;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  background: #f9f9f9;
+  border-radius: 10px;
+  padding: 16px;
+  width: 250px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+
+/* ===== Formulário de Cadastro ===== */
+.form-section {
+  background: #FFE4E1;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.form-section h2 {
+  margin-bottom: 30px;
+  color: #3d0127;
+  font-size: 28px;
+}
+
+.anime-form {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.2); /* Fundo branco com leve transparência */
+  backdrop-filter: blur(10px);           /* Efeito de desfoque */
+  -webkit-backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #444;
+}
+
+.form-group input,
+.form-group select {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #C71585;
+  outline: none;
+}
+
+.btn {
+  background-color: #C71585;
+  color: white;
+  font-size: 16px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s;
+  width: 100%;
+}
+
+.btn:hover {
+  background-color: #8B008B;
+}
+

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estante Secreta</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<section>
+
+  <!-- ======= Navbar ======= -->
+  <header class="navbar">
+    <div class="logo">Estante<span>Secreta</span></div>
+    <nav>
+      <a href="personagem.html" class="btn">Login</a>
+    </nav>
+  </header>
+
+  <!-- ======= Banner Principal ======= -->
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Mundo dos Livros</h1>
+      <p>Cadastre e avalie seus livros favoritos</p>
+      <button onclick="rolarParaHerois()"
+      class="btn">Cadastrar</button>
+    </div>
+  </section>
+
+  
+    <section id="herois">
+        <!-- ======= Formulário de Cadastro de Anime ======= -->
+        <section class="form-section">
+        <h2>Adicionar Novo Livro</h2>
+        <form id="animeForm" class="anime-form">
+            <div class="form-group">
+            <label for="animeNome">Nome do Livro</label>
+            <input type="text" id="animeNome" required placeholder="...">
+            </div>
+
+            <div class="form-group">
+            <label for="animeImagem">Capa do Livro</label>
+            <input type="url" id="animeImagem" required placeholder="Cole o link da imagem aqui...">
+            </div>
+
+            <div class="form-group">
+            <label for="animeStatus">Status</label>
+            <select id="animeStatus" required>
+                <option value="Concluído">Concluído</option>
+                <option value="Em Andamento">Em Andamento</option>
+            </select>
+            </div>
+
+            <div class="form-group">
+            <label for="animeNota">Nota</label>
+            <select id="animeNota" required>
+                <option value="1">⭐</option>
+                <option value="2">⭐⭐</option>
+                <option value="3">⭐⭐⭐</option>
+                <option value="4">⭐⭐⭐⭐</option>
+                <option value="5">⭐⭐⭐⭐⭐</option>
+            </select>
+            </div>
+
+            <button type="submit" class="btn">Cadastrar Livro</button>
+        </form>
+        </section>
+        <section class="cards-section">
+        <h2>Seus Livros Cadastrados</h2>
+        <div class="cards">
+            <!-- Os novos cards aparecerão aqui -->
+        </div>
+        </section>
+
+
+    </section>
+
+    <script>
+        function rolarParaHerois(){
+            document.getElementById("herois").scrollIntoView({behavior:"smooth"});
+        }
+
+        const animeForm = document.getElementById("animeForm");
+        const cardsContainer = document.querySelector(".cards");
+
+        animeForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const nome = document.getElementById("animeNome").value;
+        const imagem = document.getElementById("animeImagem").value;
+        const status = document.getElementById("animeStatus").value;
+        const nota = document.getElementById("animeNota").value;
+
+        const card = document.createElement("div");
+        card.classList.add("card");
+
+        card.innerHTML = `
+            <img src="${imagem}" alt="${nome}">
+            <h3>${nome}</h3>
+            <p>Status: <strong>${status}</strong></p>
+            <p>${'⭐'.repeat(nota)}</p>
+        `;
+
+        cardsContainer.appendChild(card);
+
+        animeForm.reset();
+        });
+
+    </script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("sw.js")
+          .then(() => console.log("Service Worker registrado!"))
+          .catch(err => console.error("Erro no Service Worker:", err));
+      }
+  </script>
+</body>
+</html>
